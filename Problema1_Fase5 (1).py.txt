@@ -1,0 +1,51 @@
+# FASE 5 - EVALUACION FINAL POA
+# Problema 1: Clasificacion del nivel de compromiso de sesiones de clientes
+# Lenguaje: Python
+
+def clasificar_compromiso(duracion, clics):
+    """
+    Recibe la duracion de una sesion en segundos y su numero de clics.
+    Devuelve el nivel de compromiso: Alto, Bajo o Medio.
+    """
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+# Matriz con cinco sesiones:
+# Cada fila contiene [ID del cliente, duracion en segundos, numero de clics].
+sesiones = [
+    [101, 240, 12],
+    [102, 45, 5],
+    [103, 120, 2],
+    [104, 200, 6],
+    [105, 300, 10]
+]
+
+
+def mostrar_informe(matriz_sesiones):
+    """Muestra el ID de cada cliente y la clasificacion de su sesion."""
+    print("=" * 48)
+    print(" INFORME DE NIVEL DE COMPROMISO DE CLIENTES ")
+    print("=" * 48)
+    print(f"{'ID DEL CLIENTE':<18}{'CLASIFICACION':<20}")
+    print("-" * 48)
+
+    for sesion in matriz_sesiones:
+        id_cliente = sesion[0]
+        duracion = sesion[1]
+        clics = sesion[2]
+
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<18}{nivel:<20}")
+
+    print("=" * 48)
+
+
+# Ejecucion principal del programa
+if __name__ == "__main__":
+    mostrar_informe(sesiones)
+
